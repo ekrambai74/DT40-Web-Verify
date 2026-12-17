@@ -1,5 +1,5 @@
 export default {
-  async (request) {
+  async fetch(request) {
     const cors = {
       'Access-Control-Allow-Origin': '*',
       'Access-Control-Allow-Methods': 'POST, OPTIONS',
