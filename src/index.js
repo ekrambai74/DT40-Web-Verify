@@ -5,16 +5,11 @@ export default {
       'Access-Control-Allow-Methods': 'POST, OPTIONS',
       'Access-Control-Allow-Headers': 'Content-Type'
     };
-
-    const jsonHeaders = {
-      ...cors,
-      'Content-Type': 'application/json'
-    };
+    const jsonHeaders = { ...cors, 'Content-Type': 'application/json' };
 
     if (request.method === 'OPTIONS') {
       return new Response(null, { headers: cors });
     }
-
     if (request.method !== 'POST') {
       return new Response(
         JSON.stringify({ success: false, error: 'Method not allowed' }),
@@ -45,10 +40,15 @@ export default {
       });
 
       const data = await res.json();
+      console.log('Turnstile verify:', JSON.stringify(data));
 
       if (!data.success) {
         return new Response(
-          JSON.stringify({ success: false, error: 'Captcha failed' }),
+          JSON.stringify({ 
+            success: false, 
+            error: 'Captcha failed',
+            codes: data['error-codes'] || []
+          }),
           { status: 403, headers: jsonHeaders }
         );
       }
